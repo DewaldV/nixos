@@ -26,34 +26,11 @@ in
     ];
   };
 
-  services.zeroclaw.instances.main = {
-    package = pkgs-unstable.zeroclaw;
-    settings = {
-      gateway = {
-        host = "0.0.0.0";
-        port = ports.zeroclaw_gateway;
-        allow_public_bind = true;
-        allow_remote_admin = true;
-      };
+  services.zeroclaw.instances.main.package = pkgs-unstable.zeroclaw;
 
-      runtime.shell = "${pkgs.bash}/bin/sh";
-
-      providers.models.openai.default = {
-        model = "gpt-5.6-terra";
-        wire_api = "responses";
-        requires_openai_auth = true;
-      };
-
-      agents.main = {
-        model_provider = "openai.default";
-        risk_profile = "supervised";
-        runtime_profile = "default";
-      };
-
-      risk_profiles.supervised.level = "supervised";
-      runtime_profiles.default = { };
-    };
-  };
+  # Manage /var/lib/zeroclaw-main/config.toml through the ZeroClaw UI.
+  # The upstream startup hook overwrites it, including saved pairing tokens.
+  systemd.services.zeroclaw-main.serviceConfig.ExecStartPre = lib.mkForce [ ];
 
   networking.firewall.allowedTCPPorts = [
     ports.zeroclaw_gateway
