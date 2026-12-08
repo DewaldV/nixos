@@ -14,7 +14,6 @@
 
   # Boot
   boot = {
-    initrd.systemd.enable = true;
     kernelPackages = pkgs.linuxPackages_7_3;
     kernelParams = [ "quiet" ];
     loader.efi.canTouchEfiVariables = true;
@@ -32,6 +31,7 @@
 
   # User configuration
   security.polkit.enable = true;
+  security.polkit.enablePkexecWrapper = true;
 
   zramSwap = {
     enable = true;
@@ -144,9 +144,7 @@
 
   systemd = {
     user = {
-      extraConfig = ''
-        DefaultEnvironment="PATH=/run/current-system/sw/bin"
-      '';
+      settings.Manager.DefaultEnvironment = "PATH=/run/current-system/sw/bin";
 
       services.polkit-gnome-authentication-agent-1 = {
         description = "polkit-gnome-authentication-agent-1";

@@ -15,7 +15,7 @@
 
   services.emacs = {
     enable = true;
-    package = pkgs.emacs30;
+    package = pkgs.emacs;
   };
 
   security.pam.services.sudo_local = {

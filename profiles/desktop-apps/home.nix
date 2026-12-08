@@ -24,7 +24,7 @@
     evince # PDF viewer
     gnome-calculator
     gnome-font-viewer
-    libreoffice-fresh
+    libreoffice-stable
 
     # Graphics & Media
     gimp

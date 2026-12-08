@@ -7,7 +7,7 @@
 }:
 
 let
-  emacsPackage = if isDarwin then pkgs.emacs30 else pkgs.emacs30-pgtk;
+  emacsPackage = if isDarwin then pkgs.emacs else pkgs.emacs-pgtk;
 in
 {
   home.file.".doom.d/config.el".source = ./doom.d/config.el;
