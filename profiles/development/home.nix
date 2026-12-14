@@ -45,20 +45,20 @@ in
     uv
 
     # Go development tools
-    dockfmt
-    errcheck
-    gci
+    pkgs-unstable.dockfmt
+    pkgs-unstable.errcheck
+    pkgs-unstable.gci
     pkgs-unstable.go
-    gocode-gomod
-    golangci-lint
-    golangci-lint-langserver
-    gomodifytags
-    gopls
-    gore
-    gotests
-    gotestsum
-    gotools
-    go-tools
+    pkgs-unstable.gocode-gomod
+    pkgs-unstable.golangci-lint
+    pkgs-unstable.golangci-lint-langserver
+    pkgs-unstable.gomodifytags
+    pkgs-unstable.gopls
+    pkgs-unstable.gore
+    pkgs-unstable.gotests
+    pkgs-unstable.gotestsum
+    pkgs-unstable.gotools
+    pkgs-unstable.go-tools
     unconvert
   ];
 }

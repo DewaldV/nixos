@@ -6,8 +6,8 @@
 }:
 
 let
-  google-cloud-sdk = pkgs.google-cloud-sdk.withExtraComponents (
-    with pkgs.google-cloud-sdk.components;
+  google-cloud-sdk = pkgs-unstable.google-cloud-sdk.withExtraComponents (
+    with pkgs-unstable.google-cloud-sdk.components;
     [
       gke-gcloud-auth-plugin
     ]
