@@ -24,6 +24,10 @@
     "flakes"
   ];
 
+  # Tailscale comes from the company's apt package on this machine, not Nix.
+  # The workstation profile enables the systray (and its Nix tailscale package).
+  services.tailscale-systray.enable = lib.mkForce false;
+
   # Make the multi-user Nix installation available in shell sessions.
   home.sessionPath = [
     "/nix/var/nix/profiles/default/bin"
