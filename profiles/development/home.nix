@@ -34,7 +34,7 @@ in
     gh
 
     # Development utilities
-    pkgs-unstable.devenv
+    devenv
 
     # Shell dev
     shellcheck
