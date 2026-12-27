@@ -12,10 +12,17 @@ let
   syncthingConfig = nixos-private.private.syncthing;
   peers = lib.filterAttrs (deviceName: _: deviceName != hostname) syncthingConfig.devices;
 
-  cert = config.age.secrets."syncthing-${hostname}-cert".path;
-  key = config.age.secrets."syncthing-${hostname}-key".path;
+  certName = "syncthing-${hostname}-cert";
+  keyName = "syncthing-${hostname}-key";
+  cert = config.age.secrets.${certName}.path;
+  key = config.age.secrets.${keyName}.path;
 in
 {
+  age.secrets = {
+    ${certName}.file = nixos-private.secrets.${certName};
+    ${keyName}.file = nixos-private.secrets.${keyName};
+  };
+
   services.syncthing = {
     enable = true;
 

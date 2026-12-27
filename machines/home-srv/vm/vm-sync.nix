@@ -8,18 +8,22 @@
 {
   # Decrypted only on the host, then injected into the guest at runtime.
   age.secrets.vm-sync-syncthing-cert = {
+    file = nixos-private.secrets.vm-sync-syncthing-cert;
     owner = "microvm";
     group = "kvm";
   };
   age.secrets.vm-sync-syncthing-key = {
+    file = nixos-private.secrets.vm-sync-syncthing-key;
     owner = "microvm";
     group = "kvm";
   };
   age.secrets.vm-sync-webdav-htpasswd = {
+    file = nixos-private.secrets.vm-sync-webdav-htpasswd;
     owner = "microvm";
     group = "kvm";
   };
   age.secrets.vm-sync-gui-password = {
+    file = nixos-private.secrets.vm-sync-gui-password;
     owner = "microvm";
     group = "kvm";
   };

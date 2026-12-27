@@ -1,7 +1,8 @@
-{ config, ... }:
+{ config, nixos-private, ... }:
 
 {
   age.secrets.nixos-update-readonly-key = {
+    file = nixos-private.secrets.nixos-update-readonly-key;
     owner = "root";
     group = "root";
     mode = "0400";

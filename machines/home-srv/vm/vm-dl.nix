@@ -9,6 +9,7 @@
   users.users.dewaldv.extraGroups = [ "media" ];
 
   age.secrets.dl-vm-private-key = {
+    file = nixos-private.secrets.dl-vm-private-key;
     owner = "microvm";
     group = "kvm";
   };

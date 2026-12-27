@@ -1,5 +1,6 @@
 {
   config,
+  nixos-private,
   pkgs,
   ...
 }:
@@ -22,5 +23,8 @@ in
   };
 
   # caddy user needs to read the agenix-decrypted secret at runtime
-  age.secrets.home-srv-ovh-dns.owner = "caddy";
+  age.secrets.home-srv-ovh-dns = {
+    file = nixos-private.secrets.home-srv-ovh-dns;
+    owner = "caddy";
+  };
 }

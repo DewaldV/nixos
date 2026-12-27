@@ -47,6 +47,8 @@ in
 
     services.qemuGuest.enable = true;
 
+    age.secrets.beszel-agent-env.file = nixos-private.secrets.beszel-agent-env;
+
     services.beszel.agent = {
       enable = true;
       environmentFile = config.age.secrets.beszel-agent-env.path;

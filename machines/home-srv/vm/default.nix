@@ -1,4 +1,4 @@
-{ ... }:
+{ nixos-private, ... }:
 {
   imports = [
     ./vm-dl.nix
@@ -7,6 +7,7 @@
   ];
 
   age.secrets.beszel-agent-env = {
+    file = nixos-private.secrets.beszel-agent-env;
     owner = "microvm";
     group = "kvm";
   };
