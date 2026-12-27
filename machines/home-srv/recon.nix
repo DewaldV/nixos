@@ -10,6 +10,7 @@
   imports = [ recon.nixosModules.default ];
 
   age.secrets.recon-password-hash.file = nixos-private.secrets.recon-password-hash;
+  age.secrets.recon-monzo-client.file = nixos-private.secrets.recon-monzo-client;
 
   services.recon = {
     enable = true;
@@ -20,5 +21,6 @@
     });
     externalUrl = "https://recon.furfaces.net";
     passwordHashFile = config.age.secrets.recon-password-hash.path;
+    monzoClientFile = config.age.secrets.recon-monzo-client.path;
   };
 }
