@@ -102,6 +102,10 @@ An excellent tiling window manager and Wayland compositor.
 Sway is lightweight, keyboard-driven and easily customisable.
 Wayland provides better monitor management and scaling on portable devices compared to X11.
 
+Press `Super+Ctrl+Shift+W` on the destination workspace to summon a window.
+Search by workspace, application or title in Fuzzel, then press Enter to move and focus it or Esc to cancel.
+Override `profiles.sway.summonWindowKey` in Home Manager to change the shortcut.
+
 ### [Doom Emacs](https://github.com/doomemacs/doomemacs)
 VIM binds with the power of Emacs, now with Wayland support.
 

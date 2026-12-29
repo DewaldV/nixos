@@ -6,6 +6,7 @@
     ./fuzzel.nix
     ./gtk.nix
     ./mako.nix
+    ./summon-window.nix
     ./sway.nix
     ./swayidle.nix
     ./swaylock.nix
