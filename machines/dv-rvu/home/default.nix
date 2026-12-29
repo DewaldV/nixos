@@ -33,11 +33,15 @@
     "/nix/var/nix/profiles/default/bin"
   ];
 
-  # This machine's SSH agent is the GCR one rather than ssh-agent.service.
-  systemd.user.services.proton-pass-ssh-load.Service.Environment = lib.mkForce [
-    "PROTON_PASS_LINUX_KEYRING=dbus"
-    "SSH_AUTH_SOCK=/run/user/1000/gcr/ssh"
-  ];
+  systemd.user.services.proton-pass-ssh-load.Service = {
+    # This machine's SSH agent is the GCR one rather than ssh-agent.service.
+    Environment = lib.mkForce [
+      "PROTON_PASS_LINUX_KEYRING=dbus"
+      "SSH_AUTH_SOCK=/run/user/1000/gcr/ssh"
+    ];
+    # Work keys only: keep personal SSH keys out of this machine's agent.
+    ExecStart = lib.mkForce "${pkgs-unstable.proton-pass-cli}/bin/pass-cli ssh-agent load --vault-name RVU";
+  };
 
   home.packages = with pkgs; [
     bat
