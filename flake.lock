@@ -175,11 +175,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798403482,
-        "narHash": "sha256-sRfzJnlTH/d+gekyy1b+7CsBFGVkNhbBmJSOa3w+N0U=",
+        "lastModified": 1798405672,
+        "narHash": "sha256-Q32bFtFIAV3af/6d9ELCdm5Dny5f8EvOLUmfWUDfO1w=",
         "ref": "refs/heads/main",
-        "rev": "85bf210812f6e73b4d624f79d6d7dabd40b09252",
-        "revCount": 34,
+        "rev": "3d5ac5f8509c7d55c2eb314f586e888cf5fe26e2",
+        "revCount": 35,
         "type": "git",
         "url": "ssh://git@github.com/dewaldv/nixos-private"
       },
