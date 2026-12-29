@@ -23,6 +23,13 @@ in
     ${keyName}.file = nixos-private.secrets.${keyName};
   };
 
+  # The cert and key must be decrypted before Syncthing copies them. Otherwise its
+  # first start fails and syncthing-init is skipped for the whole boot.
+  systemd.user.services.syncthing.Unit = {
+    After = [ "agenix.service" ];
+    Wants = [ "agenix.service" ];
+  };
+
   services.syncthing = {
     enable = true;
 
