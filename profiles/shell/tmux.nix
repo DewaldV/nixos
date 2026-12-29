@@ -32,12 +32,6 @@
           set -g @minimal-tmux-left-arrow ""
         '';
       }
-      {
-        plugin = tmuxPlugins.vim-tmux-navigator;
-        extraConfig = ''
-          set -g @vim_navigator_pattern '(\S+/)?g?\.?(view|l?n?vim?x?|fzf|\.?emacs[^/]*)(diff)?(-wrapped)?'
-        '';
-      }
     ];
   };
 }
